@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scent-demo"
+version = "0.1.0"
+description = "Give the Unitree G1 a sense of smell via a Scentience olfaction sensor (the Sommelier demo)."
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = [
+    "scentience",
+]
+
+[project.optional-dependencies]
+# COLIP embedding path (future hybrid swap): pulls torch/torchvision/transformers.
+models = ["scentience[models]"]
+dev = ["pytest"]
+
+[project.scripts]
+scent-demo = "scent_demo.demo:main"
+scent-capture = "scent_demo.capture:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# NOTE: unitree_sdk2py + cyclonedds are provided by the project venv's
+# inherited site-packages (the unitree_teleop conda env, already built).
+# They are intentionally NOT listed here to avoid a painful cyclonedds
+# source build. See README "Environment".
